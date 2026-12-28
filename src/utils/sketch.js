@@ -1,13 +1,27 @@
-import * as THREE from "three";
-import { TimelineMax, Power2 } from "gsap";
+import {
+  DoubleSide,
+  Mesh,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Scene,
+  ShaderMaterial,
+  TextureLoader,
+  Vector4,
+  WebGLRenderer,
+} from "three";
+import { gsap } from "gsap";
 
 export class Sketch {
   constructor(opts) {
-    this.scene = new THREE.Scene();
+    if (typeof document === "undefined") return;
+    this.container = document.getElementById("testbackground");
+    if (!this.container) return;
+
+    this.scene = new Scene();
     this.vertex = `varying vec2 vUv;void main() {vUv = uv;gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );}`;
     this.fragment = opts.fragment;
     this.uniforms = opts.uniforms;
-    this.renderer = new THREE.WebGLRenderer();
+    this.renderer = new WebGLRenderer();
     this.width = window.innerWidth;
     this.height = window.innerHeight;
     this.renderer.setPixelRatio(window.devicePixelRatio);
@@ -15,9 +29,8 @@ export class Sketch {
     this.renderer.setClearColor(0xeeeeee, 1);
     this.duration = opts.duration || 3;
     this.debug = opts.debug || false;
-    this.easing = opts.easing || "easeInOut";
+    this.easing = opts.easing || "power2.inOut";
     this.isRunning = false;
-    this.container = document.getElementById("testbackground");
     this.images = [
       "/images/0.jpg",
       "/images/1.jpg",
@@ -28,7 +41,7 @@ export class Sketch {
     this.height = this.container.offsetHeight;
     this.container.appendChild(this.renderer.domElement);
 
-    this.camera = new THREE.PerspectiveCamera(
+    this.camera = new PerspectiveCamera(
       70,
       window.innerWidth / window.innerHeight,
       0.001,
@@ -43,7 +56,7 @@ export class Sketch {
 
     this.initiate(() => {
       this.setupResize();
-      this.settings();
+      this.initSettings();
       this.addObjects();
       this.resize();
       this.play();
@@ -51,22 +64,20 @@ export class Sketch {
   }
 
   initiate(cb) {
-    const promises = [];
-    let that = this;
-
-    this.images.forEach((url, i) => {
-      let promise = new Promise((resolve) => {
-        that.textures[i] = new THREE.TextureLoader().load(url, resolve);
-      });
-      promises.push(promise);
-    });
+    const loader = new TextureLoader();
+    const promises = this.images.map(
+      (url, i) =>
+        new Promise((resolve) => {
+          this.textures[i] = loader.load(url, resolve);
+        })
+    );
 
     Promise.all(promises).then(() => {
       cb();
     });
   }
 
-  settings() {
+  initSettings() {
     this.settings = { progress: 0.5 };
     Object.keys(this.uniforms).forEach((item) => {
       this.settings[item] = this.uniforms[item].value;
@@ -112,38 +123,33 @@ export class Sketch {
   }
 
   addObjects() {
-    this.material = new THREE.ShaderMaterial({
-      extensions: {
-        derivatives: "#extension GL_OES_standard_derivatives : enable",
-      },
-      side: THREE.DoubleSide,
+    this.material = new ShaderMaterial({
+      side: DoubleSide,
       uniforms: {
-        time: { type: "f", value: 0 },
-        progress: { type: "f", value: 0 },
-        border: { type: "f", value: 0 },
-        intensity: { type: "f", value: 0 },
-        scaleX: { type: "f", value: 40 },
-        scaleY: { type: "f", value: 40 },
-        transition: { type: "f", value: 40 },
-        swipe: { type: "f", value: 0 },
-        width: { type: "f", value: 0 },
-        radius: { type: "f", value: 0 },
-        texture1: { type: "f", value: this.textures[0] },
-        texture2: { type: "f", value: this.textures[2] },
+        time: { value: 0 },
+        progress: { value: 0 },
+        border: { value: 0 },
+        intensity: { value: 0 },
+        scaleX: { value: 40 },
+        scaleY: { value: 40 },
+        transition: { value: 40 },
+        swipe: { value: 0 },
+        width: { value: 0 },
+        radius: { value: 0 },
+        texture1: { value: this.textures[0] },
+        texture2: { value: this.textures[2] },
         displacement: {
-          type: "f",
-          value: new THREE.TextureLoader().load("/images/disp1.jpg"),
+          value: new TextureLoader().load("/images/disp1.jpg"),
         },
-        resolution: { type: "v4", value: new THREE.Vector4() },
+        resolution: { value: new Vector4() },
       },
-      // wireframe: true,
       vertexShader: this.vertex,
       fragmentShader: this.fragment,
     });
 
-    this.geometry = new THREE.PlaneGeometry(1, 1, 2, 2);
+    this.geometry = new PlaneGeometry(1, 1, 2, 2);
 
-    this.plane = new THREE.Mesh(this.geometry, this.material);
+    this.plane = new Mesh(this.geometry, this.material);
     this.scene.add(this.plane);
   }
 
@@ -155,13 +161,13 @@ export class Sketch {
   goto(id) {
     if (this.isRunning || this.current === id || !this.material) return;
     this.isRunning = true;
-    let nextTexture = this.textures[id];
+    const nextTexture = this.textures[id];
 
     this.material.uniforms.texture2.value = nextTexture;
-    let tl = new TimelineMax();
-    tl.to(this.material.uniforms.progress, this.duration, {
+    gsap.to(this.material.uniforms.progress, {
+      duration: this.duration,
       value: 1,
-      ease: Power2[this.easing],
+      ease: this.easing,
       onComplete: () => {
         this.current = id;
         this.material.uniforms.texture1.value = nextTexture;

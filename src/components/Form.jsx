@@ -34,7 +34,7 @@ const ButtonContainer = styled.div`
     padding-right: 4px;
     margin-bottom: 10px;
     color: white;
-    ::placeholder {
+    &::placeholder {
       color: white !important;
     }
   }

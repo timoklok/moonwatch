@@ -168,7 +168,7 @@ const Shows = () => {
             .filter(show => dayjs(show.date, "YYYY-MM-DD") >= today)
             .sort((showA, showB) => dayjs(showA.date, "YYYY-MM-DD") > dayjs(showB.date, "YYYY-MM-DD") ? 1 : -1) // soonest upcoming show first, furthest away last
             .map(show =>
-              <Show>
+              <Show key={`${show.date}-${show.location}`}>
                 {dayjs(show.date, "YYYY-MM-DD").format("ddd D MMMM YYYY")}{show.time && (<span>{" "}{show.time}</span>)} - {show.location}
                 <br></br>
                 {show.details && <span> {show.details}</span>}
@@ -187,7 +187,7 @@ const Shows = () => {
             .filter(show => dayjs(show.date, "YYYY-MM-DD") < today)
             .sort((showA, showB) => dayjs(showA.date, "YYYY-MM-DD") < dayjs(showB.date, "YYYY-MM-DD") ? 1 : -1) // most recent past show first, oldest show last
             .map(show =>
-              <PastShow>
+              <PastShow key={`${show.date}-${show.location}`}>
                 {dayjs(show.date, "YYYY-MM-DD").format("ddd D MMMM YYYY")}{show.time && (<span>{" "}{show.time}</span>)} - {show.location}
                 <br></br>
                 {show.details && <span> {show.details}</span>}
@@ -200,7 +200,5 @@ const Shows = () => {
     </>
   );
 };
-
-Shows.propTypes = {};
 
 export default Shows;

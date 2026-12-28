@@ -16,6 +16,4 @@ const Watch = () => {
   );
 };
 
-Watch.propTypes = {};
-
 export default Watch;

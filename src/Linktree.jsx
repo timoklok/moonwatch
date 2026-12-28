@@ -31,7 +31,7 @@ const Link = styled.a`
   text-align: center;
   text-decoration: none;
   background: rgba(0, 0, 0, 0.5);
-  :hover {
+  &:hover {
     background: white;
     color: black;
   }

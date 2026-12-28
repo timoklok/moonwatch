@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-
-export const BackgroundContext = React.createContext();
+import { BackgroundContext } from "./context";
 
 export const BackgroundProvider = (props) => {
   const [imageNumber, setImageNumber] = useState(0);

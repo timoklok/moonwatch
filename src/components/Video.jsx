@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import PropTypes from "prop-types";
 import styled from "styled-components";
 import { subText } from "../components/Text";
 import YouTube from "react-youtube";
@@ -69,7 +68,7 @@ const Teaser = styled.div`
   position: absolute;
   cursor: pointer;
   background-color: black;
-  background-image: url(${(props) => props.still});
+  background-image: url(${(props) => props.$still});
   background-size: cover;
   display: flex;
   align-items: center;
@@ -116,7 +115,7 @@ const Video = ({
     setHasClicked(true);
   };
 
-  const _onReady = (event) => {
+  const _onReady = () => {
     // access to player in all event handlers via event.target
     // event.target.play();
   };
@@ -127,7 +126,7 @@ const Video = ({
         {!hasClicked && (
           <Teaser
             className={`player-${id}`}
-            still={`./images/${still}`}
+            $still={`./images/${still}`}
             onClick={clickHandler}
           >
             <PlayButton>
@@ -142,10 +141,6 @@ const Video = ({
       <VideoName>{name}</VideoName>
     </VideoWrapper>
   );
-};
-
-Video.propTypes = {
-  id: PropTypes.string,
 };
 
 export default Video;
