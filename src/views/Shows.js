@@ -24,6 +24,13 @@ const Show = styled.span`
 const Shows = () => {
   const showList = [
     {
+      date: "2027-01-21",
+      time: "20:00",
+      location: "Stathe, Utrecht",
+      details: "with New Marshall Plan",
+      link: "https://www.stathe.nl/event-details/amplified-new-marshall-plan-and-support"
+    },
+    {
       date: "2026-01-17",
       time: "20:00",
       location: "Kulturort Alte Molkerei, Bocholt, Germany",
