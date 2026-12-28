@@ -242,7 +242,7 @@ const ContentWrapper = styled.div`
 `;
 
 const ReleaseLinks = styled.div`
-  display: ${(props) => (props.visible ? "flex" : "none")};
+  display: ${(props) => (props.$visible ? "flex" : "none")};
   background-color: rgba(0, 0, 0, 0.9);
   width: 100%;
   height: 100%;
@@ -326,7 +326,7 @@ const Listen = () => {
         })}
       </ContentWrapper>
       <LinkList title="Listen on" links={links} />
-      <ReleaseLinks visible={overlayOpen}>
+      <ReleaseLinks $visible={overlayOpen}>
         {currentRelease && (
           <>
             <Close onClick={closeOverlay}>
@@ -358,7 +358,5 @@ const Listen = () => {
     </ViewBox>
   );
 };
-
-Listen.propTypes = {};
 
 export default Listen;

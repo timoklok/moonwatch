@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import styled from "styled-components";
-import { BackgroundContext } from "../contexts/backgroundContext";
+import { BackgroundContext } from "../contexts/context";
 
 import { Sketch } from "../utils/sketch";
 
@@ -60,7 +60,7 @@ const Background = () => {
     sketch && sketch.goto(background.imageNumber);
   }, [background.imageNumber, background]);
 
-  return <BackgroundBox imageNumber={background.imageNumber}></BackgroundBox>;
+  return <BackgroundBox />;
 };
 
 export default Background;

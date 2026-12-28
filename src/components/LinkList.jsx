@@ -1,5 +1,4 @@
 import React from "react";
-import PropTypes from "prop-types";
 import styled from "styled-components";
 import { baseText, subText } from "../components/Text";
 import theme from "../theme/theme";
@@ -62,7 +61,7 @@ const Arrow = styled.span`
   }
 `;
 
-const LinkList = ({ title, links, ...props }) => {
+const LinkList = ({ title, links }) => {
   const linkVariant = {};
   const borderVariant = {
     initial: {
@@ -87,7 +86,7 @@ const LinkList = ({ title, links, ...props }) => {
           <Li
             key={i}
             whileHover="hover"
-            initital="initial"
+            initial="initial"
             variants={linkVariant}
           >
             <Link href={link.url}>
@@ -112,11 +111,6 @@ const LinkList = ({ title, links, ...props }) => {
       </Ul>
     </LinkListWrapper>
   );
-};
-
-LinkList.propTypes = {
-  title: PropTypes.string,
-  links: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default LinkList;

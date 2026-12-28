@@ -150,6 +150,4 @@ const Contact = () => {
   );
 };
 
-Contact.propTypes = {};
-
 export default Contact;

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import PropTypes from "prop-types";
 import styled from "styled-components";
 import { mediumTitle } from "../components/Text";
 import mq from "../utils/mq";
@@ -16,7 +15,7 @@ const MenuContainer = styled.div`
 `;
 
 const Hamburger = styled.div`
-  display: ${(props) => (props.visible ? "block" : "none")};
+  display: ${(props) => (props.$visible ? "block" : "none")};
   width: 50px;
   height: 50px;
   cursor: pointer;
@@ -32,7 +31,7 @@ const Hamburger = styled.div`
 `;
 
 const MenuItems = styled.nav`
-  display: ${(props) => (props.visible ? "flex" : "none")};
+  display: ${(props) => (props.$visible ? "flex" : "none")};
   background-color: rgba(0, 0, 0, 0.9);
   width: 100%;
   height: 100%;
@@ -83,14 +82,14 @@ const Menu = () => {
   return (
     <>
       <MenuContainer>
-        <Hamburger onClick={toggleMenu} visible={!menuOpen}>
+        <Hamburger onClick={toggleMenu} $visible={!menuOpen}>
           <svg viewBox="0 0 100 80" width="40" height="40">
             <rect width="70" height="10"></rect>
             <rect y="20" width="70" height="10"></rect>
             <rect y="40" width="70" height="10"></rect>
           </svg>
         </Hamburger>
-        <MenuItems visible={menuOpen}>
+        <MenuItems $visible={menuOpen}>
           {items.map((x, i) => {
             return (
               <MenuItem href={`#${x}`} key={i} onClick={toggleMenu}>
@@ -102,10 +101,6 @@ const Menu = () => {
       </MenuContainer>
     </>
   );
-};
-
-Menu.propTypes = {
-  id: PropTypes.string,
 };
 
 export default Menu;

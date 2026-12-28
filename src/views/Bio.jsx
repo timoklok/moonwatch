@@ -3,8 +3,6 @@ import styled from "styled-components";
 import ViewHeader from "../components/ViewHeader";
 import ViewBox from "../components/ViewBox";
 import { Description } from "../components/Text";
-// eslint-disable-next-line
-import LinkList from "../components/LinkList";
 
 import mq from "../utils/mq";
 
@@ -37,7 +35,6 @@ const Bandphoto = styled.img`
 `;
 
 // VERVANG DEZE MET EEN PDF
-// eslint-disable-next-line
 // const biolink = [{ name: "Download bio", url: "images/nils.jpeg" }];
 
 const Bio = () => {
@@ -49,10 +46,7 @@ const Bio = () => {
       <MainDescription1>
         Moonwatch plays celestial dream pop shoegaze indie rock, merging spellbinding melodies
         with psychedelic reverb-drenched textures to convey the moods of the night sky.
-        {
-          // eslint-disable-next-line
-          /* <LinkList links={biolink} /> */
-        }
+        {/* <LinkList links={biolink} /> */}
       </MainDescription1>
       <MainDescription2>
         Ethereal vocals, echoing guitars, lush synth pads.
@@ -63,7 +57,5 @@ const Bio = () => {
     </ViewBox>
   );
 };
-
-Bio.propTypes = {};
 
 export default Bio;

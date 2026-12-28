@@ -1,7 +1,7 @@
 import useIntersect from "../hooks/useIntersect";
 import React, { useRef, useEffect, useContext } from "react";
 import styled from "styled-components";
-import { BackgroundContext } from "../contexts/backgroundContext";
+import { BackgroundContext } from "../contexts/context";
 
 const Box = styled.div`
   display: flex;

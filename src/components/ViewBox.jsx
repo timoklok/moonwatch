@@ -6,7 +6,8 @@ const Box = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: ${(centered) => (centered ? "center" : "space-between")};
+  justify-content: ${({ $centered = true }) =>
+    $centered ? "center" : "space-between"};
   padding: 20px 30px;
   // 100vw when smaller then 500px,
   // 80% when larger then 500px
@@ -15,9 +16,9 @@ const Box = styled.div`
   box-sizing: border-box;
 `;
 
-const ViewBox = ({ children, centered, id, ...props }) => {
+const ViewBox = ({ children, centered = true, id }) => {
   return (
-    <Box id={id} centered={centered}>
+    <Box id={id} $centered={centered}>
       {children}
     </Box>
   );

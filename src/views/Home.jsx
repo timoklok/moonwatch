@@ -7,7 +7,7 @@ import ViewBox from "../components/ViewBox";
 import {
   motion,
   useTransform,
-  useViewportScroll,
+  useScroll,
   useMotionTemplate,
   animate,
 } from "framer-motion";
@@ -49,7 +49,7 @@ const KickerContainer = styled.div`
 `;
 
 const Home = () => {
-  const { scrollY } = useViewportScroll();
+  const { scrollY } = useScroll();
   const [titleTop, setTitleTop] = useState(0);
   const titleRef = useRef(null);
   const arrowRef = useRef(null);
@@ -67,12 +67,11 @@ const Home = () => {
     const controls = animate(blurAmount, 0, {
       type: "tween",
       duration: 2,
-      onComplete: (v) => {},
     });
-    return controls.stop;
-  });
+    return () => controls.stop();
+  }, [blurAmount]);
 
-  const titleBlur = useMotionTemplate`blur(${blurAmount}px`;
+  const titleBlur = useMotionTemplate`blur(${blurAmount}px)`;
 
   return (
     <ViewBox id="home">
@@ -135,7 +134,5 @@ const Home = () => {
     </ViewBox>
   );
 };
-
-Home.propTypes = {};
 
 export default Home;
