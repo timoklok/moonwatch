@@ -28,7 +28,7 @@ const Shows = () => {
       time: "20:00",
       location: "Stathe, Utrecht",
       details: "with New Marshall Plan",
-      link: "https://www.stathe.nl/event-details/amplified-new-marshall-plan-and-support"
+      link: "https://www.stathe.nl/event-details/amplified-new-marshall-plan-moonwatch"
     },
     {
       date: "2026-01-17",
